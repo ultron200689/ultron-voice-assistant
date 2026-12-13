@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ULTRON AI Assistant</title>
+<style>
+body {
+  margin: 0;
+  background: #080d18;
+  color: #00e5ff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 25px 15px;
+}
+h1 { font-size: 38px; letter-spacing: 5px; }
+.circle {
+  width: 190px;
+  height: 190px;
+  border: 3px solid #00e5ff;
+  border-radius: 50%;
+  margin: 35px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 25px #00e5ff;
+  font-size: 24px;
+}
+button {
+  background: #00e5ff;
+  color: #06101a;
+  border: 0;
+  padding: 15px 22px;
+  border-radius: 10px;
+  font-size: 17px;
+  margin: 8px;
+}
+#status { color: white; margin: 20px; }
+</style>
+</head>
+<body>
+<h1>ULTRON</h1>
+<p>Your Personal AI Assistant</p>
+<div class="circle">ULTRON</div>
+<button onclick="startListening()">🎙 Speak to ULTRON</button>
+<p id="status">System Ready</p>
+<p id="heard"></p>
+
+<script>
+function startListening() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    document.getElementById("status").innerText =
+      "Voice recognition is not supported in this browser.";
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = "en-IN";
+  recognition.onstart = () => {
+    document.getElementById("status").innerText = "Listening...";
+  };
+  recognition.onresult = (event) => {
+    const text = event.results[0][0].transcript;
+    document.getElementById("heard").innerText = "You said: " + text;
+    document.getElementById("status").innerText = "Voice captured";
+    if ("speechSynthesis" in window) {
+      speechSynthesis.speak(new SpeechSynthesisUtterance(
+        "I heard you say " + text
+      ));
+    }
+  };
+  recognition.onerror = () => {
+    document.getElementById("status").innerText =
+      "Microphone error. Please try again.";
+  };
+  recognition.start();
+}
+</script>
+</body>
+</html>
